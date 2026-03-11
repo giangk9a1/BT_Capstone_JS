@@ -64,17 +64,17 @@
                 <div class="modal-body">
                     <input type="hidden" id="productId" />
                     <div class="form-group">
-                        <label>Tên sản phẩm *</label>
+                        <label>Tên sản phẩm <span class="text-danger">*</span></label>
                         <input type="text" id="productName" class="form-control" required />
                         <div id="errName" class="invalid-feedback d-block"></div>
                     </div>
                     <div class="form-group">
-                        <label>Giá *</label>
+                        <label>Giá <span class="text-danger">*</span></label>
                         <input type="number" id="productPrice" class="form-control" min="1" step="1" required />
                         <div id="errPrice" class="invalid-feedback d-block"></div>
                     </div>
                     <div class="form-group">
-                        <label>Loại *</label>
+                        <label>Loại <span class="text-danger">*</span></label>
                         <select id="productType" class="form-control">
                             <option value="">Chọn loại</option>
                             <option value="samsung">Samsung</option>
