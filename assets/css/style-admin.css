@@ -1,0 +1,51 @@
+body.admin-page {
+  padding-top: 0;
+  font-size: 14px;
+}
+
+body.admin-page .navbar.bg-dark {
+  background-color: #1d365e !important;
+}
+
+.admin-thumb {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #e2ebfc;
+}
+
+body.admin-page .table thead th {
+  font-weight: 600;
+}
+
+body.admin-page .table td {
+  vertical-align: middle;
+  color: #656774;
+}
+
+body.admin-page .btn-edit,
+body.admin-page .btn-delete {
+  margin-right: 4px;
+}
+
+body.admin-page .modal-body .form-group label {
+  font-weight: 600;
+  color: #333;
+}
+
+body.admin-page #productModal .invalid-feedback {
+  font-size: 12px;
+}
+
+@media (max-width: 767.98px) {
+  .admin-thumb {
+    width: 32px;
+    height: 32px;
+  }
+  body.admin-page .table td,
+  body.admin-page .table th {
+    padding: 0.5rem;
+    font-size: 13px;
+  }
+}

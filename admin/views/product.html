@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản trị sản phẩm | BT_Capstone JS</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css" crossorigin="anonymous" />
+    <link rel="stylesheet" href="../../assets/css/style-admin.css" />
+</head>
+<body class="admin-page">
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../../index.html">BT_Capstone JS - Admin</a>
+            <a class="nav-link text-white" href="../../index.html">Về trang chủ</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h2>Quản lý sản phẩm</h2>
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label>Tìm kiếm theo tên:</label>
+                <input type="text" id="searchName" class="form-control" placeholder="Nhập tên sản phẩm..." />
+            </div>
+            <div class="col-md-4">
+                <label>Sắp xếp theo giá:</label>
+                <select id="sortPrice" class="form-control">
+                    <option value="none">Mặc định</option>
+                    <option value="asc">Tăng dần</option>
+                    <option value="desc">Giảm dần</option>
+                </select>
+            </div>
+            <div class="col-md-4 d-flex align-items-end justify-content-end">
+                <button type="button" id="btnThem" class="btn btn-primary" data-toggle="modal" data-target="#productModal">
+                    <i class="fas fa-plus"></i> Thêm sản phẩm
+                </button>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped table-hover" id="tableProduct">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Hình</th>
+                        <th>Tên</th>
+                        <th>Loại</th>
+                        <th>Giá</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyProducts"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalLabel">Thêm sản phẩm</h5>
+                    <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <input type="hidden" id="productId" />
+                    <div class="form-group">
+                        <label>Tên sản phẩm *</label>
+                        <input type="text" id="productName" class="form-control" required />
+                        <div id="errName" class="invalid-feedback d-block"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Giá *</label>
+                        <input type="number" id="productPrice" class="form-control" min="1" step="1" required />
+                        <div id="errPrice" class="invalid-feedback d-block"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>Loại *</label>
+                        <select id="productType" class="form-control">
+                            <option value="">Chọn loại</option>
+                            <option value="samsung">Samsung</option>
+                            <option value="iphone">iPhone</option>
+                        </select>
+                        <div id="errType" class="invalid-feedback d-block"></div>
+                    </div>
+                    <div class="form-group">
+                        <label>URL hình ảnh (img)</label>
+                        <input type="text" id="productImage" class="form-control" placeholder="https://..." />
+                    </div>
+                    <div class="form-group">
+                        <label>Màn hình</label>
+                        <input type="text" id="productScreen" class="form-control" placeholder="VD: screen 68" />
+                    </div>
+                    <div class="form-group">
+                        <label>Camera sau</label>
+                        <input type="text" id="productBackCamera" class="form-control" placeholder="VD: 2 camera 12 MP" />
+                    </div>
+                    <div class="form-group">
+                        <label>Camera trước</label>
+                        <input type="text" id="productFrontCamera" class="form-control" placeholder="VD: 7 MP" />
+                    </div>
+                    <div class="form-group">
+                        <label>Mô tả</label>
+                        <textarea id="productDesc" class="form-control" rows="2" placeholder="Thiết kế mang tính đột phá"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="btnAddProduct">Thêm</button>
+                    <button type="button" class="btn btn-warning" id="btnUpdateProduct" style="display: none">Cập nhật</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js" crossorigin="anonymous"></script>
+    <script type="module" src="../controllers/product.js"></script>
+</body>
+</html>

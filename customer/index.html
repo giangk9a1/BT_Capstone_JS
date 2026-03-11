@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Phone - Cửa hàng</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
+        crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css"
+        crossorigin="anonymous" />
+    <link rel="stylesheet" href="../assets/css/style-customer.css" />
+</head>
+
+<body>
+    <header>
+        <nav class="phoneNav container navbar navbar-expand-lg">
+            <a class="navbar-brand" href="index.html">Shopping Phone</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#phoneNavbar"
+                aria-controls="phoneNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"><i class="fa fa-bars"></i></span>
+            </button>
+            <div class="collapse navbar-collapse" id="phoneNavbar">
+                <ul class="navbar-nav ml-auto">
+                    <li class="nav-item active"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" href="views/cart.html">Giỏ hàng (<span
+                                id="cartCount">0</span>)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../admin/index.html">Quản trị</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <section class="phoneCarousel">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6 d-flex align-items-center">
+                    <div>
+                        <h1>Shopping Phone</h1>
+                        <h3>Smartphone Store</h3>
+                        <p>Mua sắm điện thoại chính hãng.</p>
+                        <a href="#products" class="btnPhone-blue"><i class="fa fa-shopping-cart"></i> Xem sản phẩm</a>
+                    </div>
+                </div>
+                <div class="col-6 d-md-block d-none text-center">
+                    <i class="fas fa-mobile-alt" style="font-size: 8rem; color: #2a73dd;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="products" class="products container section">
+        <h2 class="section-title">- Sản phẩm nổi bật -</h2>
+        <div class="products__filter mb-4">
+            <label for="filterType">Lọc theo loại:</label>
+            <select id="filterType" class="form-control d-inline-block w-auto ml-2">
+                <option value="all">Tất cả</option>
+                <option value="samsung">Samsung</option>
+                <option value="iphone">iPhone</option>
+            </select>
+        </div>
+        <div class="products__content">
+            <div id="productsList" class="row"></div>
+        </div>
+    </section>
+
+    <footer class="footerPhone">
+        <div class="container">
+            <div class="row align-items-center py-4">
+                <div class="col-12 col-md-4">© Shopping Phone</div>
+                <div class="col-12 col-md-8">
+                    <ul class="nav justify-content-md-end justify-content-center">
+                        <li class="nav-item active"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                        <li class="nav-item"><a class="nav-link" href="views/cart.html">Giỏ hàng</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../admin/index.html">Quản trị</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.0/axios.min.js" crossorigin="anonymous"></script>
+    <script type="module" src="controllers/product.js"></script>
+</body>
+
+</html>

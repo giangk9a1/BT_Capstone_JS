@@ -1,0 +1,34 @@
+$admin-nav-bg: #1d365e;
+$admin-thumb: 40px;
+$admin-thumb-sm: 32px;
+
+body.admin-page {
+  padding-top: 0;
+  font-size: 14px;
+
+  .navbar.bg-dark {
+    background-color: $admin-nav-bg !important;
+  }
+
+  .table thead th { font-weight: 600; }
+  .table td { vertical-align: middle; color: #656774; }
+
+  .btn-edit, .btn-delete { margin-right: 4px; }
+
+  .modal-body .form-group label { font-weight: 600; color: #333; }
+  #productModal .invalid-feedback { font-size: 12px; }
+}
+
+.admin-thumb {
+  width: $admin-thumb;
+  height: $admin-thumb;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #e2ebfc;
+}
+
+@media (max-width: 767.98px) {
+  .admin-thumb { width: $admin-thumb-sm; height: $admin-thumb-sm; }
+  body.admin-page .table td,
+  body.admin-page .table th { padding: 0.5rem; font-size: 13px; }
+}

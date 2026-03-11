@@ -1,0 +1,341 @@
+$customer-primary: #2a73dd;
+$customer-primary-dark: #1d365e;
+$customer-bg: #f5f9fe;
+$customer-bg-border: #e2ebfc;
+$customer-text: #656774;
+$customer-cart-overlay: rgba(29, 54, 94, 0.92);
+$customer-icon: #7eb8fa;
+$customer-icon-front: #a8d5ff;
+
+// --- Base (Bootstrap navbar fixed ~ 56px) ---
+body {
+  font-family: "Nunito Sans", sans-serif;
+  background-color: $customer-bg;
+  color: $customer-text;
+  padding-top: 56px;
+}
+
+// --- Header / Nav (Bootstrap .navbar) ---
+header {
+  background-color: $customer-bg;
+  box-shadow: 0 2px 4px $customer-bg-border;
+  position: fixed;
+  width: 100%;
+  z-index: 10;
+  top: 0;
+
+  .navbar-brand {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $customer-primary;
+  }
+
+  #phoneNavbar .nav-link {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $customer-primary-dark;
+    padding: 1rem 1.25rem;
+    transition: 0.2s;
+
+    &:hover {
+      color: $customer-primary;
+    }
+  }
+
+  #phoneNavbar .active .nav-link {
+    color: $customer-primary;
+  }
+
+  @media (max-width: 991.98px) {
+    #phoneNavbar .nav-link {
+      text-align: center;
+      padding: 0.75rem 1rem;
+    }
+  }
+}
+
+// --- Hero (Bootstrap .container .row) ---
+.phoneCarousel {
+  background: linear-gradient(135deg, #e2ebfc 0%, #c9d8f4 50%, $customer-primary 100%);
+  padding: 150px 0;
+
+  h1 {
+    font-size: 70px;
+    font-weight: 700;
+    color: $customer-primary;
+  }
+
+  h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: $customer-primary-dark;
+    margin-bottom: 30px;
+  }
+
+  p {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: $customer-text;
+    margin-bottom: 25px;
+  }
+
+  @media (max-width: 991.98px) {
+    padding: 100px 0;
+  }
+
+  @media (max-width: 767.98px) {
+    h1 { font-size: 44px; }
+  }
+
+  @media (max-width: 575.98px) {
+    padding: 100px 0;
+  }
+}
+
+// --- Section chung (Bootstrap) ---
+.section {
+  padding: 100px 0;
+}
+
+.section-title {
+  margin-bottom: 70px;
+  text-align: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: $customer-primary-dark;
+  letter-spacing: 0.015rem;
+}
+
+// --- Nút CTA (dùng chung với Bootstrap .btn) ---
+.btnPhone-blue {
+  background: linear-gradient(120deg, #60a4f4, $customer-primary);
+  padding: 15.5px 46px;
+  border: none;
+  border-radius: 8px;
+  letter-spacing: 0.03rem;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  transition: 0.5s;
+  display: inline-block;
+  text-decoration: none;
+
+  &:hover {
+    opacity: 0.85;
+    color: #fff;
+  }
+}
+
+// --- Products filter ---
+.products {
+  @media (max-width: 575.98px) {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+
+    &__filter label {
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+  }
+}
+
+// --- Product card (trang chủ) ---
+.product-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.25s ease;
+
+  &:hover {
+    box-shadow: 0 12px 24px rgba($customer-primary, 0.15) !important;
+  }
+
+  &__img-wrap {
+    position: relative;
+    overflow: hidden;
+    background: #f8f9fa;
+    aspect-ratio: 1;
+    padding: 1rem 0;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  &__hover-info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: $customer-cart-overlay;
+    color: #fff;
+    padding: 0.75rem 1rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    max-height: 70%;
+    overflow-y: auto;
+  }
+
+  &:hover &__hover-info {
+    transform: translateY(0);
+  }
+
+  &__hover-inner {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+
+  &__hover-item {
+    margin: 0 0 0.35rem 0;
+
+    .fa {
+      width: 1rem;
+      color: $customer-icon;
+    }
+  }
+
+  &__hover-item--back .fa {
+    color: $customer-icon;
+  }
+
+  &__hover-item--front .fa {
+    color: $customer-icon-front;
+  }
+
+  &__hover-label {
+    font-weight: 700;
+    opacity: 0.95;
+    margin-right: 0.25rem;
+  }
+
+  &__hover-desc {
+    margin: 0.5rem 0 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.75rem;
+    opacity: 0.95;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__body {
+    padding: 1rem 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: $customer-primary-dark;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  &__price {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: $customer-primary;
+  }
+
+  .badge-pill {
+    font-size: 0.75rem;
+    padding: 0.35em 0.65em;
+  }
+
+  &__btn-cart {
+    font-size: 0.875rem;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    margin-top: 0.25rem;
+
+    &:hover {
+      background: $customer-primary-dark;
+      border-color: $customer-primary-dark;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    &__body { padding: 0.875rem 1rem; }
+    &__title { font-size: 1rem; }
+    &__hover-info {
+      max-height: 60%;
+      font-size: 0.75rem;
+    }
+  }
+}
+
+// --- Footer ---
+.footerPhone {
+  background-color: $customer-primary;
+  padding-bottom: 60px;
+  color: #fff;
+
+  .nav-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+
+    &:hover {
+      opacity: 0.75;
+      color: #fff;
+    }
+  }
+}
+
+// --- Trang giỏ hàng (Bootstrap .table) ---
+.cart-thumb {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.cart-table {
+  td {
+    vertical-align: middle !important;
+  }
+
+  .btn-qty,
+  .btn-remove {
+    min-width: 2rem;
+  }
+}
+
+.cart-qty {
+  min-width: 1.5rem;
+  display: inline-block;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cart-total {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+// --- Responsive bổ sung cho trang giỏ hàng ---
+@media (max-width: 575.98px) {
+  // Ẩn cột hình để bảng không bị tràn ngang trên màn nhỏ
+  .cart-table thead th:nth-child(1),
+  .cart-table tbody td:nth-child(1) {
+    display: none;
+  }
+
+  .cart-table th,
+  .cart-table td {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+
+  .cart-total {
+    font-size: 1.1rem;
+  }
+}
